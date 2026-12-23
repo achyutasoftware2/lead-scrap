@@ -72,6 +72,7 @@ def get_my_assigned_leads(
                 "state": l.state,
                 "city": l.city,
                 "phone": l.phone,
+                "website": l.website,
                 "lead_status": l.lead_status,
                 "lead_priority": l.lead_priority,
                 "latest_followup": latest_notes.get(l.id),

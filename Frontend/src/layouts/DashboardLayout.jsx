@@ -57,7 +57,6 @@ const userMenuGroups = [
     {
         label: "Lead Status",
         items: [
-            { label: "New", to: "/user/leads?status=new", icon: ListFilter },
             { label: "Contacted", to: "/user/leads?status=contacted", icon: Users },
             { label: "Interested", to: "/user/leads?status=interested", icon: TrendingUp },
             { label: "Follow-up", to: "/user/leads?status=follow_up", icon: Clock3 },

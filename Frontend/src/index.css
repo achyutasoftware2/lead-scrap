@@ -1774,3 +1774,521 @@ button {
     justify-content: flex-start;
   }
 }
+
+/* Leads Page & Responsive DataTables */
+.leads-filter-bar {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+  gap: 12px;
+  padding: 18px;
+  margin-bottom: 20px;
+  align-items: center;
+}
+
+.leads-select {
+  width: 100%;
+  height: 42px;
+  padding: 0 14px;
+  border: 1px solid #dce6e0;
+  border-radius: 12px;
+  background: var(--surface-soft);
+  color: var(--ink-950);
+  font-size: 13px;
+  font-weight: 600;
+  outline: none;
+  transition: var(--transition-smooth);
+}
+
+.leads-select:focus {
+  border-color: var(--emerald-600);
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.14);
+}
+
+.leads-clear-btn {
+  height: 42px;
+  padding: 0 16px;
+  border: 1px solid #dce6e0;
+  border-radius: 12px;
+  background: #ffffff;
+  color: var(--ink-600);
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.leads-clear-btn:hover {
+  background: #f1f5f3;
+  color: var(--ink-950);
+}
+
+.leads-table-panel {
+  padding: 20px;
+  overflow: hidden;
+}
+
+.leads-data-table {
+  width: 100% !important;
+  min-width: 820px;
+}
+
+.leads-table-panel .dt-container .dt-layout-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.leads-table-panel .dt-search input {
+  height: 38px;
+  padding: 0 14px;
+  border: 1px solid #dce6e0;
+  border-radius: var(--radius-pill);
+  background: var(--surface-soft);
+  font-size: 13px;
+  outline: none;
+}
+
+.leads-table-panel .dt-search input:focus {
+  border-color: var(--emerald-600);
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.14);
+}
+
+.leads-table-panel .dt-paging-button {
+  border-radius: 10px !important;
+  padding: 6px 12px !important;
+  margin: 0 2px !important;
+  font-weight: 600 !important;
+  font-size: 13px !important;
+}
+
+.leads-table-panel .dt-paging-button.current {
+  background: var(--emerald-600) !important;
+  color: #ffffff !important;
+  border-color: var(--emerald-600) !important;
+}
+
+.datatable-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+}
+
+.datatable-action-button {
+  height: 30px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--surface-soft);
+  color: var(--ink-800);
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.datatable-action-button:hover {
+  background: var(--emerald-600);
+  color: #ffffff;
+}
+
+.datatable-action-button.danger {
+  background: #fff1f2;
+  color: #dc2626;
+}
+
+.datatable-action-button.danger:hover {
+  background: #dc2626;
+  color: #ffffff;
+}
+
+@media (max-width: 640px) {
+  .leads-filter-bar {
+    grid-template-columns: 1fr;
+    padding: 14px;
+  }
+  .leads-table-panel {
+    padding: 14px;
+  }
+  .leads-table-panel .dt-search,
+  .leads-table-panel .dt-search input {
+    width: 100%;
+  }
+}
+
+/* Clean A4 Print Layout */
+@page {
+  size: A4 landscape;
+  margin: 12mm;
+}
+
+@media print {
+  html,
+  body,
+  .app-shell,
+  .app-main,
+  .app-content,
+  .panel,
+  .leads-table-panel,
+  .dt-print-view {
+    background: #ffffff !important;
+    background-image: none !important;
+    color: #0f172a !important;
+    box-shadow: none !important;
+    border: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .sidebar,
+  .top-header,
+  .collapse-button,
+  .leads-filter-bar,
+  .dt-buttons,
+  .dt-search,
+  .dt-paging,
+  .dt-info,
+  .primary-button,
+  .datatable-actions {
+    display: none !important;
+  }
+
+  table,
+  .data-table,
+  .leads-data-table {
+    width: 100% !important;
+    min-width: 0 !important;
+    border-collapse: collapse !important;
+    font-size: 11px !important;
+    color: #0f172a !important;
+  }
+
+  table th,
+  table td {
+    border: 1px solid #cbd5e1 !important;
+    padding: 6px 8px !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+    text-align: left !important;
+  }
+
+  table th {
+    background: #f1f5f9 !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+  }
+
+  h1,
+  h2,
+  h3 {
+    color: #0f172a !important;
+    margin-bottom: 8px !important;
+  }
+}
+
+/* DataTables Print Popup Window (on screen before printing) */
+body.dt-print-view {
+  background: #ffffff !important;
+  background-image: none !important;
+  color: #0f172a !important;
+  padding: 24px !important;
+}
+
+body.dt-print-view h1 {
+  color: #0f172a !important;
+  font-size: 22px !important;
+  margin-bottom: 16px !important;
+}
+
+body.dt-print-view table {
+  width: 100% !important;
+  border-collapse: collapse !important;
+  background: #ffffff !important;
+  color: #0f172a !important;
+}
+
+body.dt-print-view table th,
+body.dt-print-view table td {
+  border: 1px solid #cbd5e1 !important;
+  padding: 8px 10px !important;
+  color: #0f172a !important;
+  background: #ffffff !important;
+}
+
+body.dt-print-view table th {
+  background: #f1f5f9 !important;
+  font-weight: 700 !important;
+}
+
+/* =========================================================
+   LUXURY OBSIDIAN & MOLTEN AMBER THEME (GLOBAL)
+   ========================================================= */
+:root {
+  --emerald-950: #090a0d;
+  --emerald-900: #0d0f13;
+  --emerald-800: #14171c;
+  --emerald-700: #e05f00;
+  --emerald-600: #ff7b1c;
+  --emerald-500: #ff9b3d;
+  --emerald-100: rgba(255, 123, 28, 0.16);
+  --emerald-50: rgba(255, 123, 28, 0.10);
+  --lime-400: #ff7b1c;
+  --lime-500: #ff9b3d;
+  --ink-950: #f5f7fa;
+  --ink-800: #e5e7eb;
+  --ink-600: #9ca3af;
+  --ink-500: #94a3b8;
+  --ink-400: #6b7280;
+  --surface-white: #14161b;
+  --surface-soft: #1b1e24;
+  --border-soft: rgba(255, 255, 255, 0.08);
+  --shadow-card: 0 14px 36px rgba(0, 0, 0, 0.45);
+  --shadow-card-hover: 0 18px 44px rgba(255, 123, 28, 0.14);
+}
+
+body {
+  background:
+    radial-gradient(circle at 15% 10%, rgba(255, 123, 28, 0.12), transparent 42%),
+    radial-gradient(circle at 85% 85%, rgba(255, 155, 61, 0.08), transparent 40%),
+    linear-gradient(145deg, #0a0b0e 0%, #101217 55%, #090a0d 100%) !important;
+  color: #f5f7fa !important;
+}
+
+.login-container {
+  background:
+    radial-gradient(circle at 20% 20%, rgba(255, 123, 28, 0.16), transparent 36%),
+    linear-gradient(135deg, #0a0b0e 0%, #14171d 55%, #090a0d 100%) !important;
+}
+
+.login-card {
+  background: linear-gradient(145deg, #171a20 0%, #111318 100%) !important;
+  border: 1px solid rgba(255, 123, 28, 0.28) !important;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.65), 0 0 40px rgba(255, 123, 28, 0.08) !important;
+}
+
+.login-card input {
+  background: #0f1115 !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  color: #f5f7fa !important;
+}
+
+.login-card button {
+  background: linear-gradient(135deg, #ff7b1c 0%, #e05f00 100%) !important;
+  color: #ffffff !important;
+  box-shadow: 0 10px 26px rgba(255, 123, 28, 0.35) !important;
+}
+
+.sidebar {
+  background: linear-gradient(180deg, #15181e 0%, #0f1116 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6) !important;
+}
+
+.brand-mark {
+  background: linear-gradient(135deg, #ff7b1c 0%, #e05f00 100%) !important;
+  box-shadow: 0 0 18px rgba(255, 123, 28, 0.45) !important;
+}
+
+.nav-item {
+  color: #9ca3af !important;
+}
+
+.nav-item:hover {
+  background: rgba(255, 123, 28, 0.1) !important;
+  color: #ff9b3d !important;
+}
+
+.nav-item.active {
+  background: linear-gradient(135deg, #ff7b1c 0%, #d95a00 100%) !important;
+  color: #ffffff !important;
+  box-shadow: 0 8px 22px rgba(255, 123, 28, 0.38) !important;
+}
+
+.top-header {
+  background: rgba(18, 20, 26, 0.96) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  border-top: 0 !important;
+  color: #f5f7fa !important;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5) !important;
+}
+
+.header-title-icon {
+  background: rgba(255, 123, 28, 0.14) !important;
+  color: #ff9b3d !important;
+}
+
+.global-search {
+  background: #0e1014 !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  color: #9ca3af !important;
+}
+
+.global-search input {
+  color: #f5f7fa !important;
+}
+
+.icon-button,
+.mobile-menu,
+.collapse-button {
+  background: #1b1e24 !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  color: #e5e7eb !important;
+}
+
+.icon-button:hover,
+.collapse-button:hover {
+  background: #ff7b1c !important;
+  color: #0b0c0f !important;
+}
+
+.profile-button {
+  background: #1b1e24 !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  color: #f5f7fa !important;
+}
+
+.avatar,
+.settings-avatar {
+  background: linear-gradient(135deg, #ff7b1c 0%, #ff9b3d 100%) !important;
+  color: #0b0c0f !important;
+}
+
+.header-logout {
+  background: #1b1e24 !important;
+  border: 1px solid rgba(255, 123, 28, 0.35) !important;
+  color: #ff9b3d !important;
+}
+
+.panel,
+.stat-card,
+.kpi-card {
+  background: linear-gradient(145deg, #171a20 0%, #121419 100%) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.48) !important;
+  color: #f5f7fa !important;
+}
+
+.panel:hover,
+.stat-card:hover {
+  border-color: rgba(255, 123, 28, 0.4) !important;
+  box-shadow: 0 18px 42px rgba(255, 123, 28, 0.14) !important;
+}
+
+.stat-card.featured-lime {
+  background: linear-gradient(135deg, #ff7b1c 0%, #c94e00 100%) !important;
+  border-color: rgba(255, 180, 110, 0.45) !important;
+  box-shadow: 0 16px 38px rgba(255, 123, 28, 0.32) !important;
+}
+
+.stat-card.featured-lime .stat-card-label,
+.stat-card.featured-lime strong,
+.stat-card.featured-lime span {
+  color: #ffffff !important;
+}
+
+.stat-icon {
+  background: rgba(255, 123, 28, 0.16) !important;
+  color: #ff9b3d !important;
+  border: 1px solid rgba(255, 123, 28, 0.3) !important;
+}
+
+.stat-card.featured-lime .stat-icon {
+  background: rgba(0, 0, 0, 0.28) !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.25) !important;
+}
+
+.primary-button {
+  background: linear-gradient(135deg, #ff7b1c 0%, #e05f00 100%) !important;
+  color: #ffffff !important;
+  box-shadow: 0 10px 26px rgba(255, 123, 28, 0.35) !important;
+}
+
+.primary-button:hover {
+  background: linear-gradient(135deg, #ff9b3d 0%, #ff7b1c 100%) !important;
+}
+
+.pill-tag {
+  background: rgba(255, 123, 28, 0.14) !important;
+  color: #ff9b3d !important;
+  border: 1px solid rgba(255, 123, 28, 0.28) !important;
+}
+
+.data-table th {
+  background: #1b1e24 !important;
+  color: #9ca3af !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.data-table td {
+  color: #d1d5db !important;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06) !important;
+}
+
+.data-table tbody tr:hover td {
+  background: rgba(255, 123, 28, 0.06) !important;
+}
+
+.data-table td strong {
+  color: #f5f7fa !important;
+}
+
+.leads-select,
+.leads-clear-btn,
+.leads-table-panel .dt-search input,
+select,
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="date"],
+input[type="month"],
+input[type="datetime-local"],
+textarea {
+  background: #0f1116 !important;
+  border-color: rgba(255, 255, 255, 0.12) !important;
+  color: #f5f7fa !important;
+}
+
+.row-actions button,
+.datatable-action-button {
+  background: #1e222a !important;
+  color: #e5e7eb !important;
+}
+
+.row-actions button:hover,
+.datatable-action-button:hover {
+  background: #ff7b1c !important;
+  color: #0b0c0f !important;
+}
+
+.row-actions button.danger,
+.datatable-action-button.danger {
+  background: rgba(220, 38, 38, 0.16) !important;
+  color: #f87171 !important;
+}
+
+.toast {
+  background: #171a20 !important;
+  color: #ff9b3d !important;
+  border-color: rgba(255, 123, 28, 0.4) !important;
+}
+
+/* Keep A4 Print & Print Popup clean white */
+@media print {
+  body,
+  .app-shell,
+  .panel,
+  .stat-card {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border-color: #cbd5e1 !important;
+  }
+}
+
+body.dt-print-view {
+  background: #ffffff !important;
+  color: #0f172a !important;
+}

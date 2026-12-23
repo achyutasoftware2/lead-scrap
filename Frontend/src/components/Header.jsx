@@ -1,12 +1,20 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Menu, Search, Bell, ChevronDown, LogOut, LayoutGrid } from "lucide-react";
+import { Menu, Search, Bell, ChevronDown, LogOut, LayoutGrid, Sun, Moon } from "lucide-react";
 import { getLoggedInAdmin } from "../services/auth";
 
 function Header({ onMenu, onLogout, onProfile }) {
     const navigate = useNavigate();
     const [admin] = useState(() => getLoggedInAdmin());
     const [search, setSearch] = useState("");
+    const [theme, setTheme] = useState(() => localStorage.getItem("theme") || "light");
+
+    const toggleTheme = () => {
+        const next = theme === "dark" ? "light" : "dark";
+        setTheme(next);
+        localStorage.setItem("theme", next);
+        document.documentElement.setAttribute("data-theme", next);
+    };
 
     const submitSearch = (event) => {
         event.preventDefault();
@@ -37,6 +45,15 @@ function Header({ onMenu, onLogout, onProfile }) {
             </form>
 
             <div className="header-actions">
+                <button
+                    type="button"
+                    className="icon-button"
+                    onClick={toggleTheme}
+                    aria-label="Toggle theme"
+                    title={theme === "dark" ? "Switch to Light Theme" : "Switch to Dark Theme"}
+                >
+                    {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
+                </button>
                 <button type="button" className="icon-button" aria-label="Notifications">
                     <Bell size={19} />
                 </button>

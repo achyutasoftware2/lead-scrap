@@ -230,16 +230,15 @@ function Leads({ instituteType: fixedInstituteType = "", leadStatus: fixedLeadSt
             />
 
             {/* Header */}
-            <div style={styles.header}>
+            <div className="page-heading" style={{ marginBottom: "20px", flexWrap: "wrap" }}>
                 <div>
-                    <h1 style={styles.heading}>{title}</h1>
-                    <p style={styles.subHeading}>
-                        Manage all your school, college and coaching leads.
-                    </p>
+                    <p className="eyebrow">Lead Management</p>
+                    <h1>{title}</h1>
                 </div>
 
                 <button
-                    style={styles.addButton}
+                    type="button"
+                    className="primary-button"
                     onClick={() => navigate("/leads/new")}
                 >
                     + Add New Lead
@@ -247,7 +246,7 @@ function Leads({ instituteType: fixedInstituteType = "", leadStatus: fixedLeadSt
             </div>
 
             {/* Filters */}
-            <div style={styles.filterBox}>
+            <div className="panel leads-filter-bar">
                 <select
                     value={instituteType}
                     onChange={(e) => {
@@ -256,7 +255,7 @@ function Leads({ instituteType: fixedInstituteType = "", leadStatus: fixedLeadSt
                         setInstituteType(value);
                         dataTable.current?.ajax.reload();
                     }}
-                    style={styles.select}
+                    className="leads-select"
                 >
                     <option value="">All Institute Types</option>
                     <option value="school">School</option>
@@ -272,7 +271,7 @@ function Leads({ instituteType: fixedInstituteType = "", leadStatus: fixedLeadSt
                         setLeadStatus(value);
                         dataTable.current?.ajax.reload();
                     }}
-                    style={styles.select}
+                    className="leads-select"
                 >
                     <option value="">All Status</option>
                     <option value="new">New</option>
@@ -291,7 +290,7 @@ function Leads({ instituteType: fixedInstituteType = "", leadStatus: fixedLeadSt
                         setLeadPriority(value);
                         dataTable.current?.ajax.reload();
                     }}
-                    style={styles.select}
+                    className="leads-select"
                 >
                     <option value="">All Priorities</option>
                     <option value="high">High</option>
@@ -307,7 +306,7 @@ function Leads({ instituteType: fixedInstituteType = "", leadStatus: fixedLeadSt
                         setAssignedToId(value);
                         dataTable.current?.ajax.reload();
                     }}
-                    style={styles.select}
+                    className="leads-select"
                 >
                     <option value="">All Users</option>
                     {users.map((u) => (
@@ -317,42 +316,43 @@ function Leads({ instituteType: fixedInstituteType = "", leadStatus: fixedLeadSt
 
                 <button
                     type="button"
-                    style={styles.clearButton}
+                    className="leads-clear-btn"
                     onClick={() => {
                         filters.current = {
                             institute_type: fixedInstituteType,
-                            lead_status: fixedLeadStatus,
+                            lead_status: fixedLeadStatus || (isAllLeadsPage ? "new" : ""),
                             lead_priority: fixedLeadPriority,
                             assigned_to_id: "",
                         };
                         setInstituteType(fixedInstituteType);
-                        setLeadStatus(fixedLeadStatus);
+                        setLeadStatus(fixedLeadStatus || (isAllLeadsPage ? "new" : ""));
                         setLeadPriority(fixedLeadPriority);
                         setAssignedToId("");
                         dataTable.current?.search("").draw();
                     }}
                 >
-                    Clear
+                    Clear Filters
                 </button>
-
             </div>
 
             {/* Table */}
-            <div className="data-table-wrapper" style={styles.tableContainer}>
-                <table ref={tableElement} className="data-table" style={styles.table}>
-                    <thead>
-                        <tr style={styles.tableHeader}>
-                            <th style={styles.th}>Institute Name</th>
-                            <th style={styles.th}>Type</th>
-                            <th style={styles.th}>Location</th>
-                            <th style={styles.th}>Phone</th>
-                            <th style={styles.th}>Email</th>
-                            <th style={styles.th}>Priority</th>
-                            <th style={styles.th}>Status</th>
-                            <th style={styles.th}>Actions</th>
-                        </tr>
-                    </thead>
-                </table>
+            <div className="panel table-panel leads-table-panel">
+                <div className="table-wrapper">
+                    <table ref={tableElement} className="data-table leads-data-table">
+                        <thead>
+                            <tr>
+                                <th>Institute Name</th>
+                                <th>Type</th>
+                                <th>Location</th>
+                                <th>Phone</th>
+                                <th>Email</th>
+                                <th>Priority</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                    </table>
+                </div>
             </div>
 
         </div>
@@ -361,96 +361,10 @@ function Leads({ instituteType: fixedInstituteType = "", leadStatus: fixedLeadSt
 
 const styles = {
     container: {
-        padding: "clamp(12px, 3vw, 30px)",
-        background: "#f5f7fb",
-        minHeight: "100vh",
-        fontFamily: "Arial, sans-serif",
+        padding: 0,
+        background: "transparent",
+        minHeight: "auto",
     },
-
-    header: {
-        display: "flex",
-        justifyContent: "space-between",
-        alignItems: "center",
-        gap: "15px",
-        flexWrap: "wrap",
-        marginBottom: "25px",
-    },
-
-    heading: {
-        fontSize: "28px",
-        color: "#1e293b",
-        margin: 0,
-    },
-
-    subHeading: {
-        color: "#64748b",
-        marginTop: "8px",
-    },
-
-    addButton: {
-        background: "#2563eb",
-        color: "#fff",
-        border: "none",
-        padding: "12px 18px",
-        borderRadius: "7px",
-        cursor: "pointer",
-        fontWeight: "bold",
-    },
-
-    filterBox: {
-        display: "flex",
-        gap: "12px",
-        flexWrap: "wrap",
-        background: "#fff",
-        padding: "18px",
-        borderRadius: "10px",
-        marginBottom: "20px",
-        boxShadow: "0 2px 8px rgba(0,0,0,0.04)",
-    },
-
-    select: {
-        minWidth: "170px",
-        padding: "11px",
-        border: "1px solid #cbd5e1",
-        borderRadius: "6px",
-        background: "#fff",
-    },
-
-    clearButton: {
-        padding: "11px 14px",
-        border: "1px solid #cbd5e1",
-        borderRadius: "6px",
-        background: "#fff",
-        color: "#475569",
-        cursor: "pointer",
-    },
-
-    tableContainer: {
-        background: "#fff",
-        borderRadius: "10px",
-        overflowX: "auto",
-        boxShadow: "0 2px 8px rgba(0,0,0,0.04)",
-    },
-
-    table: {
-        width: "100%",
-        borderCollapse: "collapse",
-        minWidth: "1100px",
-    },
-
-    tableHeader: {
-        background: "#f8fafc",
-    },
-
-    th: {
-        textAlign: "left",
-        padding: "15px 12px",
-        color: "#475569",
-        fontSize: "13px",
-        borderBottom: "1px solid #e2e8f0",
-        whiteSpace: "nowrap",
-    },
-
 };
 
 export default Leads;

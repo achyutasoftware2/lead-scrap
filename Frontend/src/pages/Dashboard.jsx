@@ -33,16 +33,23 @@ import { deleteInstitute, getInstitutes } from "../services/institutes";
 import { getUserConvertedStats } from "../services/users";
 import Toast from "../components/Toast";
 
-const PIE_COLORS = ["#16a34a", "#0f172a", "#e5fb4a"];
+const PIE_COLORS = ["#ff7b1c", "#ff9b3d", "#334155"];
 
-function StatCard({ icon: Icon, label, value, featured, delayClass }) {
+function StatCard({ icon: Icon, label, sublabel, value, featured, delayClass }) {
     return (
         <div className={`stat-card ${featured ? "featured-lime" : ""} ${delayClass || ""}`}>
             <div className="stat-card-top">
                 <div className="stat-icon"><Icon size={18} /></div>
                 <span className="stat-card-label">{label}</span>
             </div>
-            <strong>{value ?? 0}</strong>
+            <div>
+                <strong style={{ marginTop: "8px" }}>{value ?? 0}</strong>
+                {sublabel && (
+                    <span style={{ display: "block", fontSize: "11px", fontWeight: 600, marginTop: "2px", opacity: 0.72 }}>
+                        {sublabel}
+                    </span>
+                )}
+            </div>
         </div>
     );
 }
@@ -66,9 +73,9 @@ function SegmentedGauge({ percentage, converted, total }) {
                     const isFilled = index < filledCount;
                     const strokeColor = isFilled
                         ? index < 6
-                            ? "#0f172a"
-                            : "#16a34a"
-                        : "#dcfce7";
+                            ? "#ff9b3d"
+                            : "#ff7b1c"
+                        : "#2a2e38";
 
                     return (
                         <line
@@ -195,24 +202,31 @@ function Dashboard() {
             </div>
 
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(175px, 1fr))", gap: "14px" }}>
-                <StatCard icon={Users} label="Total Leads" value={stats.total_leads} featured delayClass="stagger-1" />
-                <StatCard icon={School} label="Schools" value={stats.institute_types.schools} delayClass="stagger-2" />
-                <StatCard icon={GraduationCap} label="Colleges" value={stats.institute_types.colleges} delayClass="stagger-3" />
-                <StatCard icon={Building2} label="Coaching" value={stats.institute_types.coaching} delayClass="stagger-4" />
-                <StatCard icon={BadgeCheck} label="Converted" value={stats.converted_leads} delayClass="stagger-5" />
+                <StatCard icon={Users} label="Total Leads" sublabel="All discovered institutes" value={stats.total_leads} featured delayClass="stagger-1" />
+                <StatCard icon={School} label="Schools" sublabel="K-12 & Boards" value={stats.institute_types.schools} delayClass="stagger-2" />
+                <StatCard icon={GraduationCap} label="Colleges" sublabel="Higher Education" value={stats.institute_types.colleges} delayClass="stagger-3" />
+                <StatCard icon={Building2} label="Coaching" sublabel="Test Prep & Tuition" value={stats.institute_types.coaching} delayClass="stagger-4" />
+                <StatCard icon={BadgeCheck} label="Converted" sublabel="Won ERP Deals" value={stats.converted_leads} delayClass="stagger-5" />
             </div>
 
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: "18px" }}>
-                <section className="panel chart-card">
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: "18px" }}>
+                <section className="panel chart-card" style={{ display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
                     <div className="panel-heading"><div><p>Institute Distribution</p><h3>Lead Mix</h3></div></div>
-                    <ResponsiveContainer width="100%" height={250}>
+                    <ResponsiveContainer width="100%" height={220}>
                         <PieChart>
-                            <Pie data={instituteData} dataKey="value" nameKey="name" innerRadius={60} outerRadius={94} paddingAngle={4}>
+                            <Pie data={instituteData} dataKey="value" nameKey="name" innerRadius={58} outerRadius={90} paddingAngle={4}>
                                 {instituteData.map((_, index) => <Cell key={index} fill={PIE_COLORS[index]} />)}
                             </Pie>
                             <Tooltip />
                         </PieChart>
                     </ResponsiveContainer>
+                    <div className="gauge-legend">
+                        {instituteData.map((d, i) => (
+                            <span key={d.name}>
+                                <i className="dot" style={{ background: PIE_COLORS[i] }} /> {d.name}: {d.value}
+                            </span>
+                        ))}
+                    </div>
                 </section>
 
                 <section className="panel chart-card">
@@ -221,8 +235,8 @@ function Dashboard() {
                         <BarChart data={priorityData}>
                             <XAxis dataKey="name" tickLine={false} axisLine={false} />
                             <YAxis allowDecimals={false} tickLine={false} axisLine={false} />
-                            <Tooltip cursor={{ fill: "#eefbf3" }} />
-                            <Bar dataKey="value" fill="#16a34a" radius={[10, 10, 4, 4]} />
+                            <Tooltip cursor={{ fill: "rgba(255,123,28,0.08)" }} />
+                            <Bar dataKey="value" fill="#ff7b1c" radius={[10, 10, 4, 4]} />
                         </BarChart>
                     </ResponsiveContainer>
                 </section>
@@ -281,23 +295,23 @@ function Dashboard() {
                     <AreaChart data={statusData} margin={{ top: 10, right: 20, left: 0, bottom: 0 }}>
                         <defs>
                             <linearGradient id="statusAreaGrad" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="5%" stopColor="#16a34a" stopOpacity={0.35} />
-                                <stop offset="95%" stopColor="#16a34a" stopOpacity={0.02} />
+                                <stop offset="5%" stopColor="#ff7b1c" stopOpacity={0.42} />
+                                <stop offset="95%" stopColor="#ff7b1c" stopOpacity={0.02} />
                             </linearGradient>
                         </defs>
-                        <CartesianGrid strokeDasharray="3 3" stroke="#eef2f0" vertical={false} />
-                        <XAxis dataKey="name" tick={{ fontSize: 12 }} tickLine={false} axisLine={false} />
-                        <YAxis allowDecimals={false} tickLine={false} axisLine={false} />
+                        <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.07)" vertical={false} />
+                        <XAxis dataKey="name" tick={{ fontSize: 12, fill: "#9ca3af" }} tickLine={false} axisLine={false} />
+                        <YAxis allowDecimals={false} tick={{ fill: "#9ca3af" }} tickLine={false} axisLine={false} />
                         <Tooltip />
                         <Area
                             type="monotone"
                             dataKey="value"
-                            stroke="#16a34a"
+                            stroke="#ff7b1c"
                             strokeWidth={3}
                             fillOpacity={1}
                             fill="url(#statusAreaGrad)"
-                            dot={{ r: 5, fill: "#ffffff", stroke: "#16a34a", strokeWidth: 2.5 }}
-                            activeDot={{ r: 7, fill: "#16a34a", stroke: "#ffffff", strokeWidth: 2 }}
+                            dot={{ r: 5, fill: "#14161b", stroke: "#ff9b3d", strokeWidth: 2.5 }}
+                            activeDot={{ r: 7, fill: "#ff7b1c", stroke: "#ffffff", strokeWidth: 2 }}
                         />
                     </AreaChart>
                 </ResponsiveContainer>
@@ -340,11 +354,28 @@ function Dashboard() {
                         )}
                     </div>
                 </div>
-                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(180px, 1fr))", gap: "12px", marginTop: "12px" }}>
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(210px, 1fr))", gap: "12px", marginTop: "12px" }}>
                     {userConverted.map((u) => (
-                        <div key={u.id} style={{ padding: "14px 16px", borderRadius: "14px", background: "#f8faf9", border: "1px solid #e2e8e4", display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                            <strong style={{ fontSize: "14px", color: "#0f172a" }}>{u.username}</strong>
-                            <span className="badge status-converted">{u.converted_count} Converted</span>
+                        <div
+                            key={u.id}
+                            style={{
+                                padding: "14px 16px",
+                                borderRadius: "14px",
+                                background: "#1b1e24",
+                                border: "1px solid rgba(255, 255, 255, 0.08)",
+                                display: "flex",
+                                justifyContent: "space-between",
+                                alignItems: "center",
+                                gap: "10px",
+                            }}
+                        >
+                            <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
+                                <div className="avatar" style={{ width: "32px", height: "32px", fontSize: "12px" }}>
+                                    {u.username?.charAt(0)?.toUpperCase() || "U"}
+                                </div>
+                                <strong style={{ fontSize: "14px", color: "#f5f7fa" }}>{u.username}</strong>
+                            </div>
+                            <span className="badge status-converted">{u.converted_count} Won</span>
                         </div>
                     ))}
                     {userConverted.length === 0 && <p style={{ color: "#64748b", margin: 0 }}>No sales users found.</p>}

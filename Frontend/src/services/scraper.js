@@ -13,6 +13,13 @@ export const getScraperStatus = async () => {
     return response.data;
 };
 
+export const getScraperHistory = async (skip = 0, limit = 15) => {
+    const response = await api.get("/scraper/history", {
+        params: { skip, limit },
+    });
+    return response.data;
+};
+
 export const getScraperHistoryTable = async (request) => {
     const response = await api.get("/scraper/history/table", {
         params: {

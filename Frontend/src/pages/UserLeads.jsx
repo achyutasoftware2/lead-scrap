@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { Phone, MapPin, Users, BadgeCheck, Clock3, Sparkles, Calendar, X, Eye } from "lucide-react";
+import { Phone, MapPin, Users, BadgeCheck, Clock3, Sparkles, Calendar, X, Eye, Globe } from "lucide-react";
 import { getMyLeads, updateLeadStatus } from "../services/users";
 import Toast from "../components/Toast";
 
@@ -143,29 +143,114 @@ function UserLeads() {
                     <p style={{ color: "#64748b" }}>Admin will assign leads to your account or try changing the status filter.</p>
                 </div>
             ) : (
-                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(290px, 1fr))", gap: "16px" }}>
-                    {filteredLeads.map((lead) => (
-                        <div key={lead.id} className="panel" style={{ padding: "20px", display: "grid", gap: "12px" }}>
-                            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "10px" }}>
-                                <strong style={{ fontSize: "16px", color: "#0f172a" }}>{lead.institute_name}</strong>
-                                <span className="badge status-new" style={{ textTransform: "capitalize" }}>{lead.institute_type}</span>
-                            </div>
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))", gap: "18px" }}>
+                    {filteredLeads.map((lead) => {
+                        const initials = (lead.institute_name || "IN")
+                            .split(" ")
+                            .filter(Boolean)
+                            .slice(0, 2)
+                            .map((w) => w[0].toUpperCase())
+                            .join("");
+                        return (
+                        <div
+                            key={lead.id}
+                            className="panel"
+                            style={{
+                                position: "relative",
+                                overflow: "hidden",
+                                padding: "20px",
+                                display: "flex",
+                                flexDirection: "column",
+                                justifyContent: "space-between",
+                                gap: "14px",
+                                height: "100%",
+                                border: "1px solid rgba(255, 123, 28, 0.35)",
+                            }}
+                        >
+                            {/* Top-left corner star ribbon */}
+                            <div
+                                style={{
+                                    position: "absolute",
+                                    top: 0,
+                                    left: 0,
+                                    width: 0,
+                                    height: 0,
+                                    borderTop: "36px solid #ff7b1c",
+                                    borderRight: "36px solid transparent",
+                                }}
+                            />
+                            <span
+                                style={{
+                                    position: "absolute",
+                                    top: "4px",
+                                    left: "5px",
+                                    color: "#ffffff",
+                                    fontSize: "10px",
+                                    lineHeight: 1,
+                                    pointerEvents: "none",
+                                }}
+                            >
+                                ★
+                            </span>
 
-                            <div style={{ display: "grid", gap: "6px", fontSize: "13px", color: "#475569" }}>
-                                <span style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                                    <MapPin size={15} color="#16a34a" /> {lead.state || "-"}
-                                </span>
-                                <span style={{ display: "flex", alignItems: "center", gap: "8px", fontWeight: 700, color: "#0f172a" }}>
-                                    <Phone size={15} color="#16a34a" /> {lead.phone || "-"}
-                                </span>
-                                {lead.latest_followup && (
-                                    <div style={{ marginTop: "4px", padding: "8px 10px", borderRadius: "10px", background: "#fef3c7", color: "#92400e", fontSize: "12px", fontWeight: 600 }}>
-                                        {lead.latest_followup}
+                            <div style={{ display: "grid", gap: "12px" }}>
+                                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "10px" }}>
+                                    <div style={{ display: "flex", alignItems: "center", gap: "12px", minWidth: 0 }}>
+                                        <div
+                                            style={{
+                                                width: "44px",
+                                                height: "44px",
+                                                flex: "0 0 44px",
+                                                borderRadius: "50%",
+                                                background: "rgba(255, 123, 28, 0.16)",
+                                                color: "#ff9b3d",
+                                                border: "1px solid rgba(255, 123, 28, 0.35)",
+                                                display: "grid",
+                                                placeItems: "center",
+                                                fontWeight: 800,
+                                                fontSize: "14px",
+                                            }}
+                                        >
+                                            {initials}
+                                        </div>
+                                        <strong style={{ fontSize: "15px", color: "#f5f7fa", lineHeight: 1.3 }}>
+                                            {lead.institute_name}
+                                        </strong>
                                     </div>
-                                )}
+                                    <span
+                                        className="badge"
+                                        style={{
+                                            textTransform: "capitalize",
+                                            flexShrink: 0,
+                                            background: "rgba(255, 123, 28, 0.16)",
+                                            color: "#ff9b3d",
+                                            border: "1px solid rgba(255, 123, 28, 0.3)",
+                                            fontWeight: 700,
+                                        }}
+                                    >
+                                        {lead.institute_type}
+                                    </span>
+                                </div>
+
+                                <div style={{ display: "grid", gap: "7px", fontSize: "13px", color: "#9ca3af" }}>
+                                    <span style={{ display: "flex", alignItems: "center", gap: "8px" }}>
+                                        <MapPin size={15} color="#ff9b3d" /> {lead.state || "-"}
+                                    </span>
+                                    <a
+                                        href={lead.phone ? `tel:${lead.phone}` : undefined}
+                                        style={{ display: "flex", alignItems: "center", gap: "8px", fontWeight: 700, color: "#f5f7fa", textDecoration: "none" }}
+                                    >
+                                        <Phone size={15} color="#ff9b3d" /> {lead.phone || "-"}
+                                    </a>
+                                    {lead.latest_followup && (
+                                        <div style={{ marginTop: "4px", padding: "8px 10px", borderRadius: "10px", background: "rgba(255, 123, 28, 0.14)", border: "1px solid rgba(255, 123, 28, 0.3)", color: "#ffba75", fontSize: "12px", fontWeight: 600 }}>
+                                            {lead.latest_followup}
+                                        </div>
+                                    )}
+                                </div>
                             </div>
 
-                            <div style={{ paddingTop: "8px", borderTop: "1px solid #f1f5f3", display: "grid", gap: "8px" }}>
+                            <div style={{ paddingTop: "12px", borderTop: "1px solid #f1f5f3", display: "grid", gap: "8px" }}>
                                 <label style={{ display: "block", fontSize: "11px", fontWeight: 700, color: "#64748b", textTransform: "uppercase" }}>
                                     Update Status
                                 </label>
@@ -187,20 +272,20 @@ function UserLeads() {
                                         }}
                                         style={{
                                             flex: 1,
-                                            height: "36px",
+                                            height: "38px",
                                             display: "flex",
                                             alignItems: "center",
                                             justifyContent: "center",
                                             gap: "8px",
                                             borderRadius: "10px",
-                                            border: "1px solid #d5e0da",
-                                            background: "#f8faf9",
-                                            color: "#0f172a",
-                                            fontWeight: 600,
+                                            border: "1px solid rgba(255, 123, 28, 0.45)",
+                                            background: "rgba(255, 123, 28, 0.14)",
+                                            color: "#ff9b3d",
+                                            fontWeight: 700,
                                             fontSize: "13px",
                                         }}
                                     >
-                                        <Calendar size={15} color="#16a34a" /> Follow-up
+                                        <Calendar size={15} color="#ff9b3d" /> Follow-up
                                     </button>
                                     <button
                                         type="button"
@@ -208,7 +293,7 @@ function UserLeads() {
                                         title="View Full Details"
                                         style={{
                                             width: "38px",
-                                            height: "36px",
+                                            height: "38px",
                                             display: "grid",
                                             placeItems: "center",
                                             borderRadius: "10px",
@@ -219,10 +304,31 @@ function UserLeads() {
                                     >
                                         <Eye size={16} />
                                     </button>
+                                    {lead.website && (
+                                        <a
+                                            href={lead.website.startsWith("http") ? lead.website : `https://${lead.website}`}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            title="Open Website"
+                                            style={{
+                                                width: "38px",
+                                                height: "38px",
+                                                display: "grid",
+                                                placeItems: "center",
+                                                borderRadius: "10px",
+                                                border: "1px solid #86efac",
+                                                background: "#ecfdf5",
+                                                color: "#15803d",
+                                            }}
+                                        >
+                                            <Globe size={16} />
+                                        </a>
+                                    )}
                                 </div>
                             </div>
                         </div>
-                    ))}
+                        );
+                    })}
                 </div>
             )}
 
@@ -362,6 +468,19 @@ function UserLeads() {
                             <div><strong>State:</strong> {viewLead.state || "-"}</div>
                             <div><strong>City:</strong> {viewLead.city || "-"}</div>
                             <div><strong>Phone:</strong> {viewLead.phone || "-"}</div>
+                            {viewLead.website && (
+                                <div>
+                                    <strong>Website:</strong>{" "}
+                                    <a
+                                        href={viewLead.website.startsWith("http") ? viewLead.website : `https://${viewLead.website}`}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        style={{ color: "#15803d", fontWeight: 600 }}
+                                    >
+                                        {viewLead.website}
+                                    </a>
+                                </div>
+                            )}
                             <div><strong>Status:</strong> <span className={`badge status-${viewLead.lead_status}`}>{viewLead.lead_status?.replaceAll("_", " ")}</span></div>
                             {viewLead.latest_followup && (
                                 <div style={{ marginTop: "6px", padding: "12px", borderRadius: "12px", background: "#fef3c7", color: "#92400e", whiteSpace: "pre-wrap", wordBreak: "break-word" }}>

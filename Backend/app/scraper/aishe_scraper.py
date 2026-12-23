@@ -153,9 +153,6 @@ class AISHEScraper:
 
                 category = get_value("category")
 
-                # This importer is intended for college records.
-                # University and standalone records are not
-                # automatically classified as colleges.
                 results.append({
 
                     "institute_name": name,

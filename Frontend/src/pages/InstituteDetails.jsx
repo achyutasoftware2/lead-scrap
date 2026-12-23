@@ -88,6 +88,21 @@ function InstituteDetails() {
                     <div className="detail-grid">
                         <Detail label="Source Name" value={lead.source_name} />
                         <Detail label="Source Record ID" value={lead.source_record_id} />
+                        <Detail
+                            label="Website"
+                            value={
+                                lead.website ? (
+                                    <a
+                                        href={lead.website.startsWith("http") ? lead.website : `https://${lead.website}`}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        style={{ color: "#15803d", fontWeight: 700 }}
+                                    >
+                                        {lead.website}
+                                    </a>
+                                ) : "-"
+                            }
+                        />
                         <Detail label="Source URL" value={lead.source_url} />
                         <Detail label="Created" value={lead.created_at ? new Date(lead.created_at).toLocaleString() : "-"} />
                         <Detail label="Updated" value={lead.updated_at ? new Date(lead.updated_at).toLocaleString() : "-"} />
