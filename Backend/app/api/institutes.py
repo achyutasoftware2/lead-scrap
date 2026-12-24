@@ -204,6 +204,7 @@ def list_institutes_for_table(
     lead_status: Optional[str] = None,
     lead_priority: Optional[str] = None,
     assigned_to_id: Optional[int] = None,
+    followup_date: Optional[str] = None,
     db: Session = Depends(get_db),
     current_admin=Depends(get_current_admin),
 ):
@@ -233,18 +234,34 @@ def list_institutes_for_table(
     users_list = db.scalars(select(Admin)).all()
     user_map = {u.id: u.username for u in users_list}
     rows = result.get("data") or []
+    lead_ids = [item.id if hasattr(item, "id") else item.get("id") for item in rows]
+    latest_notes: dict[int, str | None] = {}
+    if lead_ids:
+        acts = db.scalars(
+            select(LeadActivity)
+            .where(LeadActivity.institute_id.in_(lead_ids), LeadActivity.note.is_not(None))
+            .order_by(LeadActivity.id.desc())
+        ).all()
+        for a in acts:
+            if a.institute_id not in latest_notes:
+                latest_notes[a.institute_id] = a.note
+
     enriched_rows = []
     for item in rows:
         d = {c.name: getattr(item, c.name) for c in item.__table__.columns} if hasattr(item, "__table__") else dict(item)
         if assigned_to_id is not None and d.get("assigned_to_id") != assigned_to_id:
             continue
+        note_val = latest_notes.get(d["id"])
+        if followup_date and (not note_val or f"At: {followup_date}" not in note_val):
+            continue
         d["assigned_username"] = user_map.get(d.get("assigned_to_id"))
+        d["latest_followup"] = note_val
         enriched_rows.append(d)
 
     return {
         "draw": draw,
         "recordsTotal": result["records_total"],
-        "recordsFiltered": len(enriched_rows) if assigned_to_id is not None else result["total"],
+        "recordsFiltered": len(enriched_rows) if (assigned_to_id is not None or followup_date) else result["total"],
         "data": enriched_rows,
     }
 

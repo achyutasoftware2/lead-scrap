@@ -32,6 +32,7 @@ export const getInstitutesTable = async (request, filters = {}) => {
             lead_status: filters.lead_status || undefined,
             lead_priority: filters.lead_priority || undefined,
             assigned_to_id: filters.assigned_to_id || undefined,
+            followup_date: filters.followup_date || undefined,
         },
     });
     return response.data;

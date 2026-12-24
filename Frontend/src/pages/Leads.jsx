@@ -56,7 +56,9 @@ function Leads({ instituteType: fixedInstituteType = "", leadStatus: fixedLeadSt
     const [instituteType, setInstituteType] = useState(fixedInstituteType);
     const [leadStatus, setLeadStatus] = useState(fixedLeadStatus || (isAllLeadsPage ? "new" : ""));
     const [leadPriority, setLeadPriority] = useState(fixedLeadPriority);
+    const todayStr = new Date().toISOString().slice(0, 10);
     const [assignedToId, setAssignedToId] = useState("");
+    const [followupDate, setFollowupDate] = useState(fixedLeadStatus === "follow_up" ? todayStr : "");
     const [users, setUsers] = useState([]);
     const [toast, setToast] = useState({ message: "", type: "success" });
     const tableElement = useRef(null);
@@ -313,6 +315,55 @@ function Leads({ instituteType: fixedInstituteType = "", leadStatus: fixedLeadSt
                         <option key={u.id} value={u.id}>{u.username}</option>
                     ))}
                 </select>
+
+                {leadStatus === "follow_up" && (
+                    <>
+                        <button
+                            type="button"
+                            className="leads-clear-btn"
+                            style={{
+                                background: followupDate === todayStr ? "#ff7b1c" : undefined,
+                                color: followupDate === todayStr ? "#ffffff" : undefined,
+                                borderColor: followupDate === todayStr ? "#ff7b1c" : undefined,
+                            }}
+                            onClick={() => {
+                                filters.current = { ...filters.current, followup_date: todayStr };
+                                setFollowupDate(todayStr);
+                                dataTable.current?.ajax.reload();
+                            }}
+                        >
+                            Today
+                        </button>
+                        <button
+                            type="button"
+                            className="leads-clear-btn"
+                            style={{
+                                background: !followupDate ? "#ff7b1c" : undefined,
+                                color: !followupDate ? "#ffffff" : undefined,
+                                borderColor: !followupDate ? "#ff7b1c" : undefined,
+                            }}
+                            onClick={() => {
+                                filters.current = { ...filters.current, followup_date: "" };
+                                setFollowupDate("");
+                                dataTable.current?.ajax.reload();
+                            }}
+                        >
+                            All Follow-ups
+                        </button>
+                        <input
+                            type="date"
+                            value={followupDate}
+                            onChange={(e) => {
+                                const val = e.target.value;
+                                filters.current = { ...filters.current, followup_date: val };
+                                setFollowupDate(val);
+                                dataTable.current?.ajax.reload();
+                            }}
+                            className="leads-select"
+                            title="Filter by Follow-up Date"
+                        />
+                    </>
+                )}
 
                 <button
                     type="button"

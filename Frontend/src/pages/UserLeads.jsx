@@ -25,6 +25,8 @@ function UserLeads() {
     const [toast, setToast] = useState({ message: "", type: "success" });
     const [followupLead, setFollowupLead] = useState(null);
     const [viewLead, setViewLead] = useState(null);
+    const [followupDateFilter, setFollowupDateFilter] = useState(() => new Date().toISOString().slice(0, 10));
+    const [showAllFollowups, setShowAllFollowups] = useState(false);
     const [followupForm, setFollowupForm] = useState({
         followup_type: "Call",
         followup_at: "",
@@ -93,8 +95,22 @@ function UserLeads() {
     const activeCount = leads.filter((l) => ["interested", "follow_up", "contacted"].includes(l.lead_status)).length;
     const convertedCount = leads.filter((l) => l.lead_status === "converted").length;
 
+    const extractFollowupDate = (note) => {
+        if (!note) return "";
+        const match = note.match(/At:\s*(\d{4}-\d{2}-\d{2})/);
+        return match ? match[1] : "";
+    };
+
+    const todayStr = new Date().toISOString().slice(0, 10);
+
     const filteredLeads = statusFilter === "all"
         ? leads.filter((l) => l.lead_status === "new")
+        : statusFilter === "follow_up" && !showAllFollowups
+        ? leads.filter((l) => {
+              if (l.lead_status !== "follow_up") return false;
+              const fDate = extractFollowupDate(l.latest_followup);
+              return fDate === followupDateFilter;
+          })
         : leads.filter((l) => l.lead_status === statusFilter);
 
     return (
@@ -106,16 +122,75 @@ function UserLeads() {
                     <p className="eyebrow">Sales Executive Panel</p>
                     <h1>My Assigned Leads</h1>
                 </div>
-                <select
-                    value={statusFilter}
-                    onChange={(e) => setStatusFilter(e.target.value)}
-                    style={{ height: "40px", padding: "0 14px", borderRadius: "999px", border: 0, background: "#ffffff", fontWeight: 600, fontSize: "13px" }}
-                >
-                    <option value="all">All Statuses ({totalCount})</option>
-                    {STATUS_OPTIONS.map((opt) => (
-                        <option key={opt.value} value={opt.value}>{opt.label}</option>
-                    ))}
-                </select>
+                <div style={{ display: "flex", gap: "8px", alignItems: "center", flexWrap: "wrap" }}>
+                    {statusFilter === "follow_up" && (
+                        <>
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    setShowAllFollowups(false);
+                                    setFollowupDateFilter(todayStr);
+                                }}
+                                style={{
+                                    height: "40px",
+                                    padding: "0 14px",
+                                    borderRadius: "999px",
+                                    border: "1px solid #cbd5e1",
+                                    background: !showAllFollowups && followupDateFilter === todayStr ? "#ff7b1c" : "#ffffff",
+                                    color: !showAllFollowups && followupDateFilter === todayStr ? "#ffffff" : "#0f172a",
+                                    fontWeight: 700,
+                                    fontSize: "12px",
+                                }}
+                            >
+                                Today
+                            </button>
+                            <button
+                                type="button"
+                                onClick={() => setShowAllFollowups(true)}
+                                style={{
+                                    height: "40px",
+                                    padding: "0 14px",
+                                    borderRadius: "999px",
+                                    border: "1px solid #cbd5e1",
+                                    background: showAllFollowups ? "#ff7b1c" : "#ffffff",
+                                    color: showAllFollowups ? "#ffffff" : "#0f172a",
+                                    fontWeight: 700,
+                                    fontSize: "12px",
+                                }}
+                            >
+                                All Follow-ups
+                            </button>
+                            <input
+                                type="date"
+                                value={showAllFollowups ? "" : followupDateFilter}
+                                onChange={(e) => {
+                                    setShowAllFollowups(false);
+                                    setFollowupDateFilter(e.target.value || todayStr);
+                                }}
+                                title="Filter by Follow-up Date"
+                                style={{
+                                    height: "40px",
+                                    padding: "0 12px",
+                                    borderRadius: "999px",
+                                    border: "1px solid #cbd5e1",
+                                    background: "#ffffff",
+                                    fontWeight: 600,
+                                    fontSize: "12px",
+                                }}
+                            />
+                        </>
+                    )}
+                    <select
+                        value={statusFilter}
+                        onChange={(e) => setStatusFilter(e.target.value)}
+                        style={{ height: "40px", padding: "0 14px", borderRadius: "999px", border: 0, background: "#ffffff", fontWeight: 600, fontSize: "13px" }}
+                    >
+                        <option value="all">All Statuses ({totalCount})</option>
+                        {STATUS_OPTIONS.map((opt) => (
+                            <option key={opt.value} value={opt.value}>{opt.label}</option>
+                        ))}
+                    </select>
+                </div>
             </div>
 
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(175px, 1fr))", gap: "14px" }}>
