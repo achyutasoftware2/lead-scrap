@@ -13,6 +13,8 @@ import {
     Copy,
     AlertTriangle,
     Globe,
+    MapPin,
+    Zap,
 } from "lucide-react";
 import { getScraperHistory, getScraperJobDetails, getScraperStatus, startScraping } from "../services/scraper";
 import Toast from "../components/Toast";
@@ -27,16 +29,20 @@ const INDIAN_STATES = [
     "Puducherry",
 ];
 
+const QUICK_STATES = ["Uttar Pradesh", "Delhi", "Maharashtra", "Bihar", "Rajasthan", "Madhya Pradesh"];
+
 function Scraper() {
     const [selectedState, setSelectedState] = useState("Uttar Pradesh");
     const [currentJob, setCurrentJob] = useState(null);
     const [history, setHistory] = useState([]);
     const [starting, setStarting] = useState(false);
+    const [refreshing, setRefreshing] = useState(false);
     const [loading, setLoading] = useState(true);
     const [selectedJobReport, setSelectedJobReport] = useState(null);
     const [toast, setToast] = useState({ message: "", type: "success" });
 
-    const loadData = async () => {
+    const loadData = async (showToast = false) => {
+        if (showToast) setRefreshing(true);
         try {
             const [statusRes, historyRes] = await Promise.all([
                 getScraperStatus(),
@@ -44,6 +50,9 @@ function Scraper() {
             ]);
             setCurrentJob(statusRes.job || null);
             setHistory(historyRes.items || []);
+            if (showToast) {
+                setToast({ message: "Scraper status refreshed!", type: "success" });
+            }
         } catch (err) {
             setToast({
                 message: err.response?.data?.detail || "Failed to load scraper status.",
@@ -51,6 +60,7 @@ function Scraper() {
             });
         } finally {
             setLoading(false);
+            if (showToast) setRefreshing(false);
         }
     };
 
@@ -107,82 +117,124 @@ function Scraper() {
                 onClose={() => setToast({ message: "", type: "success" })}
             />
 
-            {/* Page Heading */}
+            {/* Header */}
             <div className="page-heading" style={{ marginBottom: 0, flexWrap: "wrap" }}>
                 <div>
-                    <p className="eyebrow">Automation Control Center</p>
+                    <p className="eyebrow">Automation Command Center</p>
                     <h1>Scraper Management</h1>
                 </div>
-                <button type="button" className="back-button" style={{ marginBottom: 0, height: "40px" }} onClick={loadData}>
-                    <RefreshCw size={16} /> Refresh
-                </button>
+                <div style={{ display: "flex", gap: "10px", alignItems: "center" }}>
+                    <span className="pill-tag" style={{ gap: "6px" }}>
+                        <Zap size={14} /> {isRunning ? "Job Running" : "Ready"}
+                    </span>
+                    <button
+                        type="button"
+                        className="back-button"
+                        style={{ marginBottom: 0, height: "40px" }}
+                        onClick={() => loadData(true)}
+                        disabled={refreshing}
+                    >
+                        <RefreshCw size={15} /> {refreshing ? "Refreshing..." : "Refresh"}
+                    </button>
+                </div>
             </div>
 
-            {/* Start Scraping Control Card */}
-            <section className="panel" style={{ padding: "24px" }}>
-                <div className="panel-heading" style={{ flexWrap: "wrap", gap: "10px" }}>
+            {/* Hero Command Panel */}
+            <section
+                className="panel"
+                style={{
+                    padding: "26px",
+                    display: "grid",
+                    gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
+                    gap: "24px",
+                    alignItems: "center",
+                }}
+            >
+                <div style={{ display: "grid", gap: "14px" }}>
                     <div>
-                        <p>State-Wide Discovery</p>
-                        <h3>Start Automated Multi-Source Scraping</h3>
+                        <p style={{ margin: 0, fontSize: "11px", fontWeight: 800, color: "#ff7b1c", textTransform: "uppercase", letterSpacing: "0.08em" }}>
+                            Step 1 • Choose Location
+                        </p>
+                        <h3 style={{ margin: "4px 0 0", fontSize: "20px", fontWeight: 800 }}>
+                            Target Indian State
+                        </h3>
                     </div>
-                    <span className="pill-tag">
-                        <Globe size={14} /> OSM + Google Places
-                    </span>
+
+                    <div style={{ position: "relative", maxWidth: "380px" }}>
+                        <MapPin size={16} color="#ff7b1c" style={{ position: "absolute", left: "14px", top: "50%", transform: "translateY(-50%)", pointerEvents: "none" }} />
+                        <select
+                            value={selectedState}
+                            onChange={(e) => setSelectedState(e.target.value)}
+                            className="leads-select"
+                            style={{ paddingLeft: "40px", paddingRight: "32px", height: "46px", width: "100%" }}
+                        >
+                            {INDIAN_STATES.map((st) => (
+                                <option key={st} value={st}>{st}</option>
+                            ))}
+                        </select>
+                    </div>
+
+                    <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
+                        {QUICK_STATES.map((st) => (
+                            <button
+                                key={st}
+                                type="button"
+                                onClick={() => setSelectedState(st)}
+                                style={{
+                                    height: "30px",
+                                    padding: "0 12px",
+                                    borderRadius: "999px",
+                                    border: selectedState === st ? "1px solid #ff7b1c" : "1px solid var(--border-soft)",
+                                    background: selectedState === st ? "rgba(255, 123, 28, 0.16)" : "var(--surface-soft)",
+                                    color: selectedState === st ? "#e05f00" : "var(--ink-600)",
+                                    fontSize: "12px",
+                                    fontWeight: 700,
+                                }}
+                            >
+                                {st}
+                            </button>
+                        ))}
+                    </div>
                 </div>
 
-                <div style={{ display: "flex", gap: "12px", flexWrap: "wrap", alignItems: "center", marginTop: "16px" }}>
-                    <select
-                        value={selectedState}
-                        onChange={(e) => setSelectedState(e.target.value)}
-                        className="leads-select"
-                        style={{ flex: "1 1 240px", maxWidth: "360px", height: "46px" }}
-                    >
-                        {INDIAN_STATES.map((st) => (
-                            <option key={st} value={st}>{st}</option>
-                        ))}
-                    </select>
+                <div
+                    style={{
+                        padding: "20px",
+                        borderRadius: "16px",
+                        background: "var(--surface-soft)",
+                        border: "1px solid var(--border-soft)",
+                        display: "grid",
+                        gap: "12px",
+                    }}
+                >
+                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                        <span style={{ fontSize: "12px", fontWeight: 700, color: "var(--ink-600)", textTransform: "uppercase" }}>
+                            Active Live Sources
+                        </span>
+                        <span className="pill-tag" style={{ fontSize: "11px" }}>
+                            <Globe size={12} /> 2 Connected
+                        </span>
+                    </div>
+                    <div style={{ display: "flex", gap: "8px", flexWrap: "wrap", fontSize: "12px", fontWeight: 700 }}>
+                        <span className="badge status-converted">OSM Nominatim</span>
+                        <span className="badge status-converted">Google Places API</span>
+                    </div>
                     <button
                         type="button"
                         className="primary-button"
-                        style={{ height: "46px", padding: "0 24px", fontSize: "14px" }}
+                        style={{ height: "48px", width: "100%", fontSize: "14px", marginTop: "4px" }}
                         onClick={handleStart}
                         disabled={starting || isRunning}
                     >
-                        <Play size={16} /> {starting ? "Starting..." : isRunning ? "Scraping Running..." : "Start Scraping"}
+                        <Play size={17} /> {starting ? "Launching Job..." : isRunning ? "Scraping in Progress..." : `Start Scraping — ${selectedState}`}
                     </button>
                 </div>
             </section>
 
-            {/* Current / Latest Job Summary */}
+            {/* Latest Job KPIs & Visual Source Cards */}
             {currentJob && (
-                <section className="panel" style={{ padding: "24px" }}>
-                    <div className="panel-heading" style={{ flexWrap: "wrap", gap: "10px", marginBottom: "16px" }}>
-                        <div>
-                            <p>Latest Job #{currentJob.job_id}</p>
-                            <h3>{currentJob.state}</h3>
-                        </div>
-                        <span
-                            className={`badge ${
-                                currentJob.status === "completed"
-                                    ? "status-converted"
-                                    : currentJob.status === "failed"
-                                    ? "status-not_interested"
-                                    : "status-new"
-                            }`}
-                            style={{ gap: "6px", padding: "6px 14px", fontSize: "12px" }}
-                        >
-                            {currentJob.status === "completed" ? (
-                                <CheckCircle2 size={14} />
-                            ) : currentJob.status === "failed" ? (
-                                <AlertCircle size={14} />
-                            ) : (
-                                <Clock size={14} />
-                            )}
-                            {currentJob.status.toUpperCase()}
-                        </span>
-                    </div>
-
-                    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(175px, 1fr))", gap: "14px" }}>
+                <div style={{ display: "grid", gap: "18px" }}>
+                    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(185px, 1fr))", gap: "14px" }}>
                         <div className="stat-card featured-lime">
                             <div className="stat-card-top">
                                 <div className="stat-icon"><Search size={18} /></div>
@@ -214,39 +266,48 @@ function Scraper() {
                     </div>
 
                     {currentJob.source_results && (
-                        <div style={{ marginTop: "20px", display: "grid", gap: "10px" }}>
-                            <p style={{ margin: 0, fontSize: "11px", fontWeight: 800, color: "#94a3b8", textTransform: "uppercase", letterSpacing: "0.06em" }}>
-                                Source Breakdown
-                            </p>
-                            {Object.entries(currentJob.source_results).map(([src, info]) => (
-                                <div
-                                    key={src}
-                                    style={{
-                                        display: "flex",
-                                        justifyContent: "space-between",
-                                        alignItems: "center",
-                                        flexWrap: "wrap",
-                                        gap: "8px",
-                                        padding: "12px 16px",
-                                        borderRadius: "14px",
-                                        background: "#f8faf9",
-                                        border: "1px solid #e2e8e4",
-                                        fontSize: "13px",
-                                    }}
-                                >
-                                    <strong style={{ textTransform: "uppercase", color: "#0f172a" }}>{src}</strong>
-                                    {info.status === "completed" ? (
-                                        <span style={{ color: "#15803d", fontWeight: 700 }}>
-                                            Discovered: {info.discovered ?? info.total_discovered ?? 0} &nbsp;|&nbsp; New: {info.new_leads ?? 0} &nbsp;|&nbsp; Dup: {info.duplicate_leads ?? 0}
-                                        </span>
-                                    ) : (
-                                        <span style={{ color: "#b91c1c", fontWeight: 600 }}>{info.error || "Failed"}</span>
-                                    )}
-                                </div>
-                            ))}
+                        <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(290px, 1fr))", gap: "14px" }}>
+                            {Object.entries(currentJob.source_results).map(([src, info]) => {
+                                const disc = info.discovered ?? info.total_discovered ?? 0;
+                                const saved = info.new_leads ?? 0;
+                                const pct = disc > 0 ? Math.round((saved / disc) * 100) : 0;
+                                return (
+                                    <div key={src} className="panel" style={{ padding: "20px", display: "grid", gap: "12px" }}>
+                                        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                                            <strong style={{ textTransform: "uppercase", fontSize: "14px" }}>{src.replaceAll("_", " ")}</strong>
+                                            <span
+                                                className={`badge ${
+                                                    info.status === "completed" ? "status-converted" : "status-not_interested"
+                                                }`}
+                                                style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}
+                                            >
+                                                {info.status === "completed" ? <CheckCircle2 size={12} /> : <AlertCircle size={12} />} {info.status}
+                                            </span>
+                                        </div>
+
+                                        {info.status === "completed" ? (
+                                            <>
+                                                <div style={{ display: "flex", justifyContent: "space-between", fontSize: "12px", fontWeight: 700, color: "var(--ink-600)" }}>
+                                                    <span>Discovered: {disc}</span>
+                                                    <span>Saved: {saved}</span>
+                                                    <span>Dup: {info.duplicate_leads ?? 0}</span>
+                                                </div>
+                                                <div className="progress-track" style={{ margin: 0 }}>
+                                                    <div style={{ width: `${pct}%`, background: "linear-gradient(90deg, #ff7b1c, #ff9b3d)" }} />
+                                                </div>
+                                                <span style={{ fontSize: "11px", fontWeight: 600, color: "var(--ink-500)" }}>
+                                                    {pct}% conversion to saved phone-verified leads
+                                                </span>
+                                            </>
+                                        ) : (
+                                            <span style={{ fontSize: "12px", color: "#dc2626", fontWeight: 600 }}>{info.error || "Source failed"}</span>
+                                        )}
+                                    </div>
+                                );
+                            })}
                         </div>
                     )}
-                </section>
+                </div>
             )}
 
             {/* Scraper History Table */}
@@ -256,7 +317,7 @@ function Scraper() {
                         <p>Execution Logs</p>
                         <h3>Scraper History</h3>
                     </div>
-                    <Database size={18} color="#16a34a" />
+                    <Database size={18} color="#ff7b1c" />
                 </div>
                 <div className="table-wrapper">
                     <table className="data-table">
@@ -287,7 +348,7 @@ function Scraper() {
                                                     : "new"
                                             }`}
                                         >
-                                            {job.status}
+                                            {job.status === "running" && <Clock size={12} />} {job.status}
                                         </span>
                                     </td>
                                     <td>{job.total_discovered}</td>
@@ -319,7 +380,7 @@ function Scraper() {
                         position: "fixed",
                         inset: 0,
                         zIndex: 60,
-                        background: "rgba(4, 24, 12, 0.55)",
+                        background: "rgba(0, 0, 0, 0.55)",
                         backdropFilter: "blur(4px)",
                         display: "grid",
                         placeItems: "center",
@@ -339,7 +400,8 @@ function Scraper() {
                             <button
                                 type="button"
                                 onClick={() => setSelectedJobReport(null)}
-                                style={{ border: 0, background: "#f1f5f9", borderRadius: "10px", padding: "8px", display: "grid", placeItems: "center" }}
+                                className="icon-button"
+                                style={{ width: "36px", height: "36px", borderRadius: "10px" }}
                             >
                                 <X size={18} />
                             </button>
@@ -351,25 +413,25 @@ function Scraper() {
 
                         <div style={{ display: "grid", gap: "10px" }}>
                             {selectedJobReport.source_results ? Object.entries(selectedJobReport.source_results).map(([src, info]) => (
-                                <div key={src} style={{ padding: "14px 16px", borderRadius: "14px", background: "#f8faf9", border: "1px solid #e2e8e4", fontSize: "13px" }}>
+                                <div key={src} style={{ padding: "14px 16px", borderRadius: "14px", background: "var(--surface-soft)", border: "1px solid var(--border-soft)", fontSize: "13px" }}>
                                     <div style={{ display: "flex", justifyContent: "space-between", fontWeight: 700, alignItems: "center" }}>
-                                        <span style={{ textTransform: "uppercase", color: "#0f172a" }}>{src}</span>
+                                        <span style={{ textTransform: "uppercase", color: "var(--ink-950)" }}>{src}</span>
                                         <span className={`badge ${info.status === "completed" ? "status-converted" : "status-not_interested"}`}>{info.status}</span>
                                     </div>
                                     {info.status === "completed" ? (
-                                        <div style={{ marginTop: "8px", color: "#475569" }}>
+                                        <div style={{ marginTop: "8px", color: "var(--ink-600)" }}>
                                             Discovered: {info.total_discovered ?? 0} | New: {info.new_leads ?? 0} | Duplicates: {info.duplicate_leads ?? 0} | Failed/Rejected: {info.failed_records ?? 0}
                                             {info.rejection_reasons && (
-                                                <div style={{ marginTop: "6px", fontSize: "12px", color: "#b91c1c", fontWeight: 600 }}>
+                                                <div style={{ marginTop: "6px", fontSize: "12px", color: "#dc2626", fontWeight: 600 }}>
                                                     Reasons → Missing Phone: {info.rejection_reasons.missing_phone ?? 0}, Invalid/Incomplete: {info.rejection_reasons.invalid_or_incomplete ?? 0}, DB Error: {info.rejection_reasons.db_error ?? 0}
                                                 </div>
                                             )}
                                         </div>
                                     ) : (
-                                        <div style={{ marginTop: "6px", color: "#b91c1c", fontWeight: 600 }}>{info.error}</div>
+                                        <div style={{ marginTop: "6px", color: "#dc2626", fontWeight: 600 }}>{info.error}</div>
                                     )}
                                 </div>
-                            )) : <p style={{ color: "#64748b", margin: 0 }}>No source breakdown available for this job.</p>}
+                            )) : <p style={{ color: "var(--ink-500)", margin: 0 }}>No source breakdown available for this job.</p>}
                         </div>
                     </section>
                 </div>

@@ -22,7 +22,7 @@ import {
 } from "recharts";
 import { getDashboardStats } from "../services/dashboard";
 
-const PIE_COLORS = ["#ff7b1c", "#ff9b3d", "#334155"];
+const PIE_COLORS = ["#465C59", "#CFA12C", "#BED0CE"];
 
 function Reports() {
     const [stats, setStats] = useState(null);
@@ -159,8 +159,8 @@ function Reports() {
                         <BarChart data={priorities}>
                             <XAxis dataKey="name" tickLine={false} axisLine={false} />
                             <YAxis allowDecimals={false} tickLine={false} axisLine={false} />
-                            <Tooltip cursor={{ fill: "rgba(255,123,28,0.08)" }} />
-                            <Bar dataKey="value" fill="#ff7b1c" radius={[10, 10, 4, 4]} />
+                            <Tooltip cursor={{ fill: "#edf4f4" }} />
+                            <Bar dataKey="value" fill="#465C59" radius={[10, 10, 4, 4]} />
                         </BarChart>
                     </ResponsiveContainer>
                 </section>
@@ -178,23 +178,23 @@ function Reports() {
                     <AreaChart data={statuses} margin={{ top: 10, right: 20, left: 0, bottom: 0 }}>
                         <defs>
                             <linearGradient id="reportsAreaGrad" x1="0" y1="0" x2="0" y2="1">
-                                <stop offset="5%" stopColor="#ff7b1c" stopOpacity={0.42} />
-                                <stop offset="95%" stopColor="#ff7b1c" stopOpacity={0.02} />
+                                <stop offset="5%" stopColor="#CFA12C" stopOpacity={0.38} />
+                                <stop offset="95%" stopColor="#CFA12C" stopOpacity={0.03} />
                             </linearGradient>
                         </defs>
-                        <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.07)" vertical={false} />
-                        <XAxis dataKey="name" tick={{ fontSize: 12, fill: "#9ca3af" }} tickLine={false} axisLine={false} />
-                        <YAxis allowDecimals={false} tick={{ fill: "#9ca3af" }} tickLine={false} axisLine={false} />
+                        <CartesianGrid strokeDasharray="3 3" stroke="#E2EDED" vertical={false} />
+                        <XAxis dataKey="name" tick={{ fontSize: 12, fill: "#4f6461" }} tickLine={false} axisLine={false} />
+                        <YAxis allowDecimals={false} tick={{ fill: "#4f6461" }} tickLine={false} axisLine={false} />
                         <Tooltip />
                         <Area
                             type="monotone"
                             dataKey="value"
-                            stroke="#ff7b1c"
+                            stroke="#465C59"
                             strokeWidth={3}
                             fillOpacity={1}
                             fill="url(#reportsAreaGrad)"
-                            dot={{ r: 5, fill: "#14161b", stroke: "#ff9b3d", strokeWidth: 2.5 }}
-                            activeDot={{ r: 7, fill: "#ff7b1c", stroke: "#ffffff", strokeWidth: 2 }}
+                            dot={{ r: 5, fill: "#FDFCFA", stroke: "#CFA12C", strokeWidth: 2.5 }}
+                            activeDot={{ r: 7, fill: "#CFA12C", stroke: "#FDFCFA", strokeWidth: 2 }}
                         />
                     </AreaChart>
                 </ResponsiveContainer>

@@ -268,21 +268,21 @@ def get_user_converted_stats(
     _require_admin(current_admin)
     users = db.scalars(select(Admin).where(Admin.role == "user").order_by(Admin.username)).all()
 
-    conditions = [LeadActivity.new_status == "converted"]
+    conditions = [Institute.lead_status == "converted"]
     if mode == "day" and value:
         start_dt = datetime.fromisoformat(value)
         end_dt = start_dt + timedelta(days=1)
-        conditions.extend([LeadActivity.created_at >= start_dt, LeadActivity.created_at < end_dt])
+        conditions.extend([Institute.updated_at >= start_dt, Institute.updated_at < end_dt])
     elif mode == "month" and value:
         year, month = map(int, value.split("-"))
         start_dt = datetime(year, month, 1)
         end_dt = datetime(year + (1 if month == 12 else 0), (1 if month == 12 else month + 1), 1)
-        conditions.extend([LeadActivity.created_at >= start_dt, LeadActivity.created_at < end_dt])
+        conditions.extend([Institute.updated_at >= start_dt, Institute.updated_at < end_dt])
 
     rows = db.execute(
-        select(LeadActivity.user_id, func.count(LeadActivity.id))
+        select(Institute.assigned_to_id, func.count(Institute.id))
         .where(*conditions)
-        .group_by(LeadActivity.user_id)
+        .group_by(Institute.assigned_to_id)
     ).all()
     counts = {uid: cnt for uid, cnt in rows if uid is not None}
 
