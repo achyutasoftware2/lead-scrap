@@ -1,17 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
-import {
-    CheckCircle2,
-    Building2,
-    Users,
-    Rocket,
-    User,
-    Lock,
-    Eye,
-    EyeOff,
-    LogIn,
-    Target,
-} from "lucide-react";
+import { User, Lock, Eye, EyeOff, ArrowRight, CheckCircle2, Building2, PhoneCall, TrendingUp, ShieldCheck } from "lucide-react";
 
 import { loginAdmin } from "../services/auth";
 import api from "../services/api";
@@ -70,172 +59,168 @@ function Login() {
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "center",
-                padding: "24px",
+                padding: "32px 24px",
                 background:
-                    "radial-gradient(circle at 90% 10%, rgba(255, 123, 28, 0.22) 0%, transparent 40%), radial-gradient(circle at 10% 90%, rgba(255, 155, 61, 0.18) 0%, transparent 42%), linear-gradient(135deg, #f8fafc 0%, #fff7ed 50%, #f1f5f9 100%)",
+                    "radial-gradient(circle at 18% 22%, rgba(207, 161, 44, 0.28) 0%, transparent 40%), radial-gradient(circle at 82% 78%, rgba(226, 237, 237, 0.65) 0%, transparent 45%), linear-gradient(135deg, #344744 0%, #465C59 42%, #8fa8a4 78%, #E2EDED 100%)",
             }}
         >
             <div
+                className="animate-fade-up"
                 style={{
-                    width: "min(1120px, 100%)",
+                    width: "min(980px, 100%)",
                     display: "grid",
-                    gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
-                    gap: "40px",
+                    gridTemplateColumns: "repeat(auto-fit, minmax(290px, 1fr))",
+                    gap: "44px",
                     alignItems: "center",
+                    padding: "clamp(24px, 4vw, 46px)",
+                    borderRadius: "32px",
+                    background: "rgba(253, 252, 250, 0.09)",
+                    backdropFilter: "blur(14px)",
+                    WebkitBackdropFilter: "blur(14px)",
+                    border: "1px solid rgba(253, 252, 250, 0.24)",
+                    boxShadow: "0 30px 80px rgba(30, 44, 42, 0.28)",
                 }}
             >
-                {/* Left Hero Section */}
-                <div style={{ display: "grid", gap: "20px", padding: "10px 0" }}>
-                    <div style={{ display: "flex", alignItems: "center", gap: "16px", flexWrap: "wrap" }}>
-                        <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-                            <div
-                                style={{
-                                    width: "44px",
-                                    height: "44px",
-                                    borderRadius: "14px",
-                                    background: "linear-gradient(135deg, #ff7b1c 0%, #e05f00 100%)",
-                                    color: "#fff",
-                                    display: "grid",
-                                    placeItems: "center",
-                                    fontWeight: 900,
-                                    fontSize: "22px",
-                                    boxShadow: "0 10px 24px rgba(255, 123, 28, 0.35)",
-                                }}
-                            >
-                                A
-                            </div>
-                            <div style={{ lineHeight: 1.1 }}>
-                                <strong style={{ display: "block", fontSize: "20px", color: "#0f172a" }}>Achyuta</strong>
-                                <span style={{ fontSize: "15px", fontWeight: 700, color: "#ff7b1c" }}>Software</span>
-                            </div>
+                {/* Left Rich Glass Hero */}
+                <div style={{ display: "grid", gap: "18px", color: "#FDFCFA" }}>
+                    <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+                        <div
+                            style={{
+                                width: "46px",
+                                height: "46px",
+                                borderRadius: "13px",
+                                background: "linear-gradient(135deg, #CFA12C 0%, #b88c1e 100%)",
+                                color: "#FDFCFA",
+                                display: "grid",
+                                placeItems: "center",
+                                fontWeight: 900,
+                                fontSize: "22px",
+                                boxShadow: "0 10px 24px rgba(0, 0, 0, 0.2)",
+                            }}
+                        >
+                            A
                         </div>
-                        <div style={{ width: "1px", height: "34px", background: "#cbd5e1" }} />
-                        <div style={{ fontSize: "12px", color: "#475569", fontWeight: 600, lineHeight: 1.35 }}>
-                            Innovative Solutions<br />for a Smarter Tomorrow
+                        <div style={{ lineHeight: 1.15 }}>
+                            <strong style={{ display: "block", fontSize: "21px", color: "#FDFCFA" }}>Achyuta</strong>
+                            <span style={{ fontSize: "14px", fontWeight: 700, color: "#CFA12C" }}>Software</span>
                         </div>
                     </div>
 
-                    <div>
-                        <span
-                            style={{
-                                display: "inline-flex",
-                                alignItems: "center",
-                                gap: "6px",
-                                padding: "7px 14px",
-                                borderRadius: "999px",
-                                background: "rgba(255, 123, 28, 0.14)",
-                                color: "#e05f00",
-                                fontSize: "13px",
-                                fontWeight: 700,
-                                marginBottom: "14px",
-                            }}
-                        >
-                            <Target size={15} /> ERP Lead Generator
-                        </span>
-                        <h1
-                            style={{
-                                margin: 0,
-                                fontSize: "clamp(32px, 4.2vw, 48px)",
-                                fontWeight: 800,
-                                lineHeight: 1.12,
-                                color: "#0f172a",
-                                letterSpacing: "-0.02em",
-                            }}
-                        >
-                            Find the Right<br />
-                            <span style={{ color: "#ff7b1c" }}>ERP Leads</span>
-                        </h1>
-                        <p style={{ margin: "14px 0 0", fontSize: "15px", color: "#475569", maxWidth: "420px", lineHeight: 1.55 }}>
-                            Discover and manage high-quality ERP leads from trusted sources across India.
-                        </p>
-                    </div>
+                    <span
+                        style={{
+                            display: "inline-flex",
+                            alignItems: "center",
+                            gap: "6px",
+                            width: "fit-content",
+                            padding: "6px 14px",
+                            borderRadius: "999px",
+                            background: "rgba(253, 252, 250, 0.14)",
+                            border: "1px solid rgba(253, 252, 250, 0.28)",
+                            fontSize: "12px",
+                            fontWeight: 700,
+                            color: "#FDFCFA",
+                        }}
+                    >
+                        <ShieldCheck size={14} color="#CFA12C" /> Trusted by Education ERP Sales Teams
+                    </span>
 
-                    <div style={{ display: "grid", gap: "10px", fontSize: "14px", fontWeight: 600, color: "#1e293b" }}>
-                        <span style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-                            <CheckCircle2 size={18} color="#ff7b1c" /> Smart Lead Discovery
-                        </span>
-                        <span style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-                            <CheckCircle2 size={18} color="#ff7b1c" /> Data-Driven Insights
-                        </span>
-                        <span style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-                            <CheckCircle2 size={18} color="#ff7b1c" /> Grow Your Business Faster
-                        </span>
+                    <h1
+                        style={{
+                            margin: 0,
+                            fontSize: "clamp(34px, 4.5vw, 48px)",
+                            fontWeight: 800,
+                            lineHeight: 1.12,
+                            color: "#FDFCFA",
+                            letterSpacing: "-0.02em",
+                        }}
+                    >
+                        Find the Right<br />
+                        <span style={{ color: "#CFA12C" }}>ERP Leads</span>
+                    </h1>
+
+                    <p style={{ margin: 0, fontSize: "15px", color: "rgba(253, 252, 250, 0.9)", maxWidth: "380px", lineHeight: 1.55 }}>
+                        Discover, assign, and convert high-quality School, College &amp; Coaching ERP leads across India.
+                    </p>
+
+                    <div style={{ display: "grid", gap: "10px", marginTop: "4px" }}>
+                        {[
+                            "Smart Multi-Source Lead Discovery",
+                            "Automatic Equal Team Distribution",
+                            "Today's Follow-up & Activity Tracking",
+                        ].map((item) => (
+                            <span key={item} style={{ display: "flex", alignItems: "center", gap: "10px", fontSize: "14px", fontWeight: 600, color: "#FDFCFA" }}>
+                                <CheckCircle2 size={17} color="#CFA12C" /> {item}
+                            </span>
+                        ))}
                     </div>
 
                     <div
                         style={{
-                            display: "flex",
-                            flexWrap: "wrap",
-                            gap: "18px",
-                            padding: "16px 20px",
-                            borderRadius: "16px",
-                            background: "rgba(255, 255, 255, 0.85)",
-                            border: "1px solid rgba(255, 123, 28, 0.2)",
-                            boxShadow: "0 10px 26px rgba(15, 23, 42, 0.06)",
-                            width: "fit-content",
+                            display: "grid",
+                            gridTemplateColumns: "repeat(3, minmax(0, 1fr))",
+                            gap: "10px",
+                            marginTop: "6px",
                         }}
                     >
-                        <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                            <Building2 size={20} color="#ff7b1c" />
-                            <div style={{ lineHeight: 1.2 }}>
-                                <strong style={{ display: "block", fontSize: "15px", color: "#0f172a" }}>10K+</strong>
-                                <span style={{ fontSize: "11px", color: "#64748b", fontWeight: 600 }}>Institutes</span>
+                        {[
+                            { icon: Building2, value: "10K+", label: "Institutes" },
+                            { icon: PhoneCall, value: "100%", label: "Phone Ready" },
+                            { icon: TrendingUp, value: "3x", label: "Faster Sales" },
+                        ].map(({ icon: Icon, value, label }) => (
+                            <div
+                                key={label}
+                                style={{
+                                    padding: "12px",
+                                    borderRadius: "14px",
+                                    background: "rgba(253, 252, 250, 0.14)",
+                                    border: "1px solid rgba(253, 252, 250, 0.25)",
+                                    backdropFilter: "blur(10px)",
+                                }}
+                            >
+                                <Icon size={16} color="#CFA12C" />
+                                <strong style={{ display: "block", fontSize: "18px", color: "#FDFCFA", marginTop: "4px" }}>{value}</strong>
+                                <span style={{ fontSize: "11px", color: "rgba(253, 252, 250, 0.85)", fontWeight: 600 }}>{label}</span>
                             </div>
-                        </div>
-                        <div style={{ width: "1px", background: "#e2e8f0" }} />
-                        <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                            <Users size={20} color="#ff7b1c" />
-                            <div style={{ lineHeight: 1.2 }}>
-                                <strong style={{ display: "block", fontSize: "15px", color: "#0f172a" }}>100%</strong>
-                                <span style={{ fontSize: "11px", color: "#64748b", fontWeight: 600 }}>Verified Data</span>
-                            </div>
-                        </div>
-                        <div style={{ width: "1px", background: "#e2e8f0" }} />
-                        <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                            <Rocket size={20} color="#ff7b1c" />
-                            <div style={{ lineHeight: 1.2 }}>
-                                <strong style={{ display: "block", fontSize: "15px", color: "#0f172a" }}>Boost</strong>
-                                <span style={{ fontSize: "11px", color: "#64748b", fontWeight: 600 }}>Your Growth</span>
-                            </div>
-                        </div>
+                        ))}
                     </div>
                 </div>
 
-                {/* Right Login Card */}
+                {/* Right Frosted Glass Login Card */}
                 <div
                     style={{
-                        background: "#ffffff",
-                        borderRadius: "24px",
-                        padding: "36px 32px",
-                        boxShadow: "0 24px 60px rgba(15, 23, 42, 0.12)",
-                        border: "1px solid rgba(255, 123, 28, 0.18)",
+                        background: "rgba(253, 252, 250, 0.78)",
+                        backdropFilter: "blur(20px)",
+                        WebkitBackdropFilter: "blur(20px)",
+                        borderRadius: "28px",
+                        padding: "38px 32px",
+                        border: "1px solid rgba(253, 252, 250, 0.75)",
+                        boxShadow: "0 24px 60px rgba(43, 59, 56, 0.22)",
                     }}
                 >
                     <div style={{ textAlign: "center", marginBottom: "24px" }}>
                         <div
                             style={{
-                                width: "58px",
-                                height: "58px",
-                                margin: "0 auto 14px",
+                                width: "52px",
+                                height: "52px",
+                                margin: "0 auto 12px",
                                 borderRadius: "50%",
-                                background: "rgba(255, 123, 28, 0.14)",
-                                color: "#ff7b1c",
+                                background: "linear-gradient(135deg, #CFA12C 0%, #b88c1e 100%)",
+                                color: "#FDFCFA",
                                 display: "grid",
                                 placeItems: "center",
                                 fontWeight: 900,
-                                fontSize: "26px",
+                                fontSize: "24px",
+                                boxShadow: "0 8px 20px rgba(207, 161, 44, 0.35)",
                             }}
                         >
                             A
                         </div>
-                        <h2 style={{ margin: 0, fontSize: "24px", fontWeight: 800, color: "#0f172a" }}>
+                        <h2 style={{ margin: 0, fontSize: "22px", fontWeight: 800, color: "#2b3b38" }}>
                             ERP Lead Generator
                         </h2>
-                        <div style={{ display: "flex", alignItems: "center", gap: "10px", marginTop: "10px" }}>
-                            <div style={{ flex: 1, height: "1px", background: "#e2e8f0" }} />
-                            <span style={{ fontSize: "12px", fontWeight: 600, color: "#64748b" }}>Admin & Sales Login</span>
-                            <div style={{ flex: 1, height: "1px", background: "#e2e8f0" }} />
-                        </div>
+                        <p style={{ margin: "6px 0 0", fontSize: "13px", fontWeight: 600, color: "#4f6461" }}>
+                            Admin & Sales Login
+                        </p>
                     </div>
 
                     {error && (
@@ -244,91 +229,81 @@ function Login() {
                         </div>
                     )}
 
-                    <form onSubmit={handleLogin} style={{ display: "grid", gap: "16px" }}>
-                        <div>
-                            <label style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "13px", fontWeight: 700, color: "#0f172a", marginBottom: "6px" }}>
-                                <User size={15} color="#ff7b1c" /> Username or Email
-                            </label>
-                            <div style={{ position: "relative" }}>
-                                <User size={16} color="#94a3b8" style={{ position: "absolute", left: "14px", top: "50%", transform: "translateY(-50%)" }} />
-                                <input
-                                    type="text"
-                                    required
-                                    value={username}
-                                    onChange={(e) => setUsername(e.target.value)}
-                                    placeholder="Enter your username or email"
-                                    style={{
-                                        width: "100%",
-                                        height: "46px",
-                                        padding: "0 14px 0 40px",
-                                        borderRadius: "12px",
-                                        border: "1px solid #cbd5e1",
-                                        background: "#f8fafc",
-                                        color: "#0f172a",
-                                        fontSize: "14px",
-                                        outline: "none",
-                                    }}
-                                />
-                            </div>
+                    <form onSubmit={handleLogin} style={{ display: "grid", gap: "14px" }}>
+                        <div style={{ position: "relative" }}>
+                            <User size={16} color="#465C59" style={{ position: "absolute", left: "16px", top: "50%", transform: "translateY(-50%)" }} />
+                            <input
+                                type="text"
+                                required
+                                value={username}
+                                onChange={(e) => setUsername(e.target.value)}
+                                placeholder="Username or Email"
+                                style={{
+                                    width: "100%",
+                                    height: "46px",
+                                    padding: "0 16px 0 42px",
+                                    borderRadius: "14px",
+                                    border: "1px solid rgba(190, 208, 206, 0.8)",
+                                    background: "rgba(253, 252, 250, 0.65)",
+                                    color: "#2b3b38",
+                                    fontSize: "14px",
+                                    outline: "none",
+                                }}
+                            />
                         </div>
 
-                        <div>
-                            <label style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "13px", fontWeight: 700, color: "#0f172a", marginBottom: "6px" }}>
-                                <Lock size={15} color="#ff7b1c" /> Password
-                            </label>
-                            <div style={{ position: "relative" }}>
-                                <Lock size={16} color="#94a3b8" style={{ position: "absolute", left: "14px", top: "50%", transform: "translateY(-50%)" }} />
-                                <input
-                                    type={showPassword ? "text" : "password"}
-                                    required
-                                    value={password}
-                                    onChange={(e) => setPassword(e.target.value)}
-                                    placeholder="Enter your password"
-                                    style={{
-                                        width: "100%",
-                                        height: "46px",
-                                        padding: "0 42px 0 40px",
-                                        borderRadius: "12px",
-                                        border: "1px solid #cbd5e1",
-                                        background: "#f8fafc",
-                                        color: "#0f172a",
-                                        fontSize: "14px",
-                                        outline: "none",
-                                    }}
-                                />
-                                <button
-                                    type="button"
-                                    onClick={() => setShowPassword((v) => !v)}
-                                    style={{
-                                        position: "absolute",
-                                        right: "10px",
-                                        top: "50%",
-                                        transform: "translateY(-50%)",
-                                        border: 0,
-                                        background: "transparent",
-                                        color: "#64748b",
-                                        padding: "4px",
-                                        display: "grid",
-                                        placeItems: "center",
-                                    }}
-                                    aria-label="Toggle password visibility"
-                                >
-                                    {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
-                                </button>
-                            </div>
+                        <div style={{ position: "relative" }}>
+                            <Lock size={16} color="#465C59" style={{ position: "absolute", left: "16px", top: "50%", transform: "translateY(-50%)" }} />
+                            <input
+                                type={showPassword ? "text" : "password"}
+                                required
+                                value={password}
+                                onChange={(e) => setPassword(e.target.value)}
+                                placeholder="Password"
+                                style={{
+                                    width: "100%",
+                                    height: "46px",
+                                    padding: "0 42px 0 42px",
+                                    borderRadius: "14px",
+                                    border: "1px solid rgba(190, 208, 206, 0.8)",
+                                    background: "rgba(253, 252, 250, 0.65)",
+                                    color: "#2b3b38",
+                                    fontSize: "14px",
+                                    outline: "none",
+                                }}
+                            />
+                            <button
+                                type="button"
+                                onClick={() => setShowPassword((v) => !v)}
+                                style={{
+                                    position: "absolute",
+                                    right: "12px",
+                                    top: "50%",
+                                    transform: "translateY(-50%)",
+                                    border: 0,
+                                    background: "transparent",
+                                    color: "#465C59",
+                                    padding: "4px",
+                                    display: "grid",
+                                    placeItems: "center",
+                                }}
+                                aria-label="Toggle password visibility"
+                            >
+                                {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                            </button>
                         </div>
 
-                        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: "13px" }}>
-                            <label style={{ display: "flex", alignItems: "center", gap: "8px", color: "#475569", fontWeight: 600, cursor: "pointer" }}>
+                        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: "12px", padding: "0 2px" }}>
+                            <label style={{ display: "flex", alignItems: "center", gap: "7px", color: "#2b3b38", fontWeight: 600, cursor: "pointer" }}>
                                 <input
                                     type="checkbox"
                                     checked={rememberMe}
                                     onChange={(e) => setRememberMe(e.target.checked)}
-                                    style={{ accentColor: "#ff7b1c" }}
+                                    style={{ accentColor: "#465C59" }}
                                 />
                                 Remember Me
                             </label>
-                            <span style={{ color: "#e05f00", fontWeight: 700, fontSize: "12px" }}>
+                            <span style={{ color: "#b88c1e", fontWeight: 700 }}>
                                 Forgot Password?
                             </span>
                         </div>
@@ -336,30 +311,30 @@ function Login() {
                         <button
                             type="submit"
                             disabled={loading}
-                            className="primary-button"
                             style={{
                                 width: "100%",
-                                height: "48px",
-                                borderRadius: "12px",
+                                height: "46px",
+                                borderRadius: "999px",
+                                border: 0,
+                                background: "linear-gradient(135deg, #465C59 0%, #344744 100%)",
+                                color: "#FDFCFA",
                                 fontSize: "15px",
-                                fontWeight: 800,
-                                marginTop: "4px",
+                                fontWeight: 700,
+                                display: "flex",
+                                alignItems: "center",
+                                justifyContent: "center",
+                                gap: "8px",
+                                marginTop: "6px",
+                                boxShadow: "0 10px 24px rgba(52, 71, 68, 0.28)",
                             }}
                         >
-                            <LogIn size={18} /> {loading ? "Logging in..." : "Login"}
+                            <ArrowRight size={17} /> {loading ? "Logging in..." : "Login"}
                         </button>
                     </form>
 
-                    <div style={{ textAlign: "center", marginTop: "22px" }}>
-                        <div style={{ display: "flex", alignItems: "center", gap: "10px", marginBottom: "10px" }}>
-                            <div style={{ flex: 1, height: "1px", background: "#e2e8f0" }} />
-                            <span style={{ fontSize: "12px", color: "#64748b", fontWeight: 600 }}>Secure & Trusted</span>
-                            <div style={{ flex: 1, height: "1px", background: "#e2e8f0" }} />
-                        </div>
-                        <p style={{ margin: 0, fontSize: "12px", color: "#64748b" }}>
-                            © 2026 <strong style={{ color: "#ff7b1c" }}>Achyuta Software</strong>. All Rights Reserved.
-                        </p>
-                    </div>
+                    <p style={{ margin: "20px 0 0", textAlign: "center", fontSize: "12px", color: "#4f6461" }}>
+                        © 2026 <strong style={{ color: "#465C59" }}>Achyuta Software</strong>. All Rights Reserved.
+                    </p>
                 </div>
             </div>
         </div>

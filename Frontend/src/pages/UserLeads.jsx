@@ -239,7 +239,8 @@ function UserLeads() {
                                 justifyContent: "space-between",
                                 gap: "14px",
                                 height: "100%",
-                                border: "1px solid rgba(255, 123, 28, 0.35)",
+                                border: "1px solid #BED0CE",
+                                background: "#FDFCFA",
                             }}
                         >
                             {/* Top-left corner star ribbon */}
@@ -250,7 +251,7 @@ function UserLeads() {
                                     left: 0,
                                     width: 0,
                                     height: 0,
-                                    borderTop: "36px solid #ff7b1c",
+                                    borderTop: "36px solid #CFA12C",
                                     borderRight: "36px solid transparent",
                                 }}
                             />
@@ -259,7 +260,7 @@ function UserLeads() {
                                     position: "absolute",
                                     top: "4px",
                                     left: "5px",
-                                    color: "#ffffff",
+                                    color: "#FDFCFA",
                                     fontSize: "10px",
                                     lineHeight: 1,
                                     pointerEvents: "none",
@@ -269,56 +270,63 @@ function UserLeads() {
                             </span>
 
                             <div style={{ display: "grid", gap: "12px" }}>
-                                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: "10px" }}>
-                                    <div style={{ display: "flex", alignItems: "center", gap: "12px", minWidth: 0 }}>
-                                        <div
-                                            style={{
-                                                width: "44px",
-                                                height: "44px",
-                                                flex: "0 0 44px",
-                                                borderRadius: "50%",
-                                                background: "rgba(255, 123, 28, 0.16)",
-                                                color: "#ff9b3d",
-                                                border: "1px solid rgba(255, 123, 28, 0.35)",
-                                                display: "grid",
-                                                placeItems: "center",
-                                                fontWeight: 800,
-                                                fontSize: "14px",
-                                            }}
-                                        >
-                                            {initials}
-                                        </div>
-                                        <strong style={{ fontSize: "15px", color: "#f5f7fa", lineHeight: 1.3 }}>
-                                            {lead.institute_name}
-                                        </strong>
+                                <div style={{ display: "flex", alignItems: "center", gap: "12px", minWidth: 0 }}>
+                                    <div
+                                        style={{
+                                            width: "44px",
+                                            height: "44px",
+                                            flex: "0 0 44px",
+                                            borderRadius: "50%",
+                                            background: "#465C59",
+                                            color: "#FDFCFA",
+                                            display: "grid",
+                                            placeItems: "center",
+                                            fontWeight: 800,
+                                            fontSize: "14px",
+                                        }}
+                                    >
+                                        {initials}
                                     </div>
+                                    <strong style={{ fontSize: "15px", color: "#2b3b38", lineHeight: 1.35 }}>
+                                        {lead.institute_name}
+                                    </strong>
+                                </div>
+
+                                <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
                                     <span
                                         className="badge"
                                         style={{
                                             textTransform: "capitalize",
-                                            flexShrink: 0,
-                                            background: "rgba(255, 123, 28, 0.16)",
-                                            color: "#ff9b3d",
-                                            border: "1px solid rgba(255, 123, 28, 0.3)",
+                                            background: "#edf4f4",
+                                            color: "#465C59",
+                                            border: "1px solid #BED0CE",
                                             fontWeight: 700,
                                         }}
                                     >
                                         {lead.institute_type}
                                     </span>
+                                    {lead.lead_priority && (
+                                        <span
+                                            className={`badge priority-${lead.lead_priority.toLowerCase()}`}
+                                            style={{ textTransform: "capitalize", fontSize: "11px", fontWeight: 700 }}
+                                        >
+                                            {lead.lead_priority} Priority
+                                        </span>
+                                    )}
                                 </div>
 
-                                <div style={{ display: "grid", gap: "7px", fontSize: "13px", color: "#9ca3af" }}>
+                                <div style={{ display: "grid", gap: "7px", fontSize: "13px", color: "#4f6461" }}>
                                     <span style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                                        <MapPin size={15} color="#ff9b3d" /> {lead.state || "-"}
+                                        <MapPin size={15} color="#CFA12C" /> {lead.state || "-"}
                                     </span>
                                     <a
                                         href={lead.phone ? `tel:${lead.phone}` : undefined}
-                                        style={{ display: "flex", alignItems: "center", gap: "8px", fontWeight: 700, color: "#f5f7fa", textDecoration: "none" }}
+                                        style={{ display: "flex", alignItems: "center", gap: "8px", fontWeight: 700, color: "#2b3b38", textDecoration: "none" }}
                                     >
-                                        <Phone size={15} color="#ff9b3d" /> {lead.phone || "-"}
+                                        <Phone size={15} color="#465C59" /> {lead.phone || "-"}
                                     </a>
                                     {lead.latest_followup && (
-                                        <div style={{ marginTop: "4px", padding: "8px 10px", borderRadius: "10px", background: "rgba(255, 123, 28, 0.14)", border: "1px solid rgba(255, 123, 28, 0.3)", color: "#ffba75", fontSize: "12px", fontWeight: 600 }}>
+                                        <div style={{ marginTop: "4px", padding: "8px 10px", borderRadius: "10px", background: "rgba(207, 161, 44, 0.14)", border: "1px solid rgba(207, 161, 44, 0.35)", color: "#7a5b0c", fontSize: "12px", fontWeight: 600 }}>
                                             {lead.latest_followup}
                                         </div>
                                     )}
@@ -353,14 +361,14 @@ function UserLeads() {
                                             justifyContent: "center",
                                             gap: "8px",
                                             borderRadius: "10px",
-                                            border: "1px solid rgba(255, 123, 28, 0.45)",
-                                            background: "rgba(255, 123, 28, 0.14)",
-                                            color: "#ff9b3d",
+                                            border: 0,
+                                            background: "#465C59",
+                                            color: "#FDFCFA",
                                             fontWeight: 700,
                                             fontSize: "13px",
                                         }}
                                     >
-                                        <Calendar size={15} color="#ff9b3d" /> Follow-up
+                                        <Calendar size={15} color="#CFA12C" /> Follow-up
                                     </button>
                                     <button
                                         type="button"
